@@ -1,0 +1,492 @@
+.orion-home-review-carousel { min-inline-size:0; }
+#main .oh-feature{height:auto;min-height:16.5rem;padding-block:1.5rem}
+#main .oh-feature p{max-width:56ch;line-height:1.35;margin-block:.5rem;overflow-wrap:anywhere}
+#main .oh-feature h2{overflow-wrap:anywhere}
+#main .oh-feature-meta{flex-wrap:wrap;row-gap:.45rem}
+#main .detail-side .panel{scroll-margin-top:110px}
+#main .orion-book-jump{display:none}
+#main .orion-extra-group{border:1px solid #badbdb;border-radius:16px;padding:14px;min-width:0}
+#main .orion-extra-group label{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:center;margin:8px 0}
+#main .orion-extra-group input{max-width:100%}
+#main .orion-pickup-map:not([hidden]){display:inline-block;color:#006b70;text-decoration:underline;padding:8px 0}
+#main .orion-refund-info:not([hidden]){padding:.75rem 1rem;line-height:1.55;background:#fff5df;color:#684108;border-inline-start:3px solid #ce871b;border-radius:.6rem}
+#main .orion-hold-info:not([hidden]){font-size:.94rem;line-height:1.6;color:#245861;margin-block:.5rem}
+#main .timeline .day p{white-space:pre-line}
+@media(max-width:760px){
+ #main .r-filters>details summary{font-weight:700;cursor:pointer;min-height:44px;line-height:44px}
+ #main .r-filters>details:not([open])>form{display:none}
+ #main .orion-book-jump{display:flex;width:100%;margin:0 0 1rem;min-height:44px}
+ #main .oh-feature{min-height:215px;padding-block:18px}
+ #main .oh-feature h2{font-size:clamp(1.35rem,5vw,2rem)}
+ body.orion-form-open #helpBtn{position:static;margin:12px auto;display:flex;width:fit-content}
+ body.orion-form-open #main :is(input,textarea,select){font-size:16px;scroll-margin-top:110px}
+}
+
+.orion-home-review-controls { display:flex; align-items:center; flex:none; gap:.25rem; }
+.orion-home-review-controls button {
+    display:grid; place-items:center; padding:0;
+    width:2.2rem; height:2.2rem; border:1px solid #b4d9d6; border-radius:50%;
+    background:#fff; color:#076862; font:inherit; font-weight:700; cursor:pointer;
+}
+.orion-home-review-controls button[data-review-move] { font-size:1.45rem; line-height:1; }
+.orion-home-review-controls button[data-review-motion] { font-size:.85rem; }
+.orion-home-review-controls button:hover { background:#ecf8f6; }
+[dir="rtl"] .orion-home-review-controls [data-review-move] span { transform:scaleX(-1); }
+.orion-home-review-strip {
+    display:flex; max-inline-size:100%; overflow-x:auto; scrollbar-width:none;
+    scroll-snap-type:x mandatory; overscroll-behavior-inline:contain;
+}
+.orion-home-review-strip::-webkit-scrollbar { display:none; }
+:is(.orion-home-review-strip,.orion-home-review-controls button):focus-visible {
+    outline:2px solid #076862; outline-offset:2px;
+}
+.orion-home-review-pair {
+    flex:0 0 100%; min-inline-size:0; scroll-snap-align:start; scroll-snap-stop:always;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .65rem;
+}
+.orion-home-review-pair:has(> :only-child) { grid-template-columns:minmax(0,1fr); }
+.orion-home-review-card {
+    min-width: 0;
+    padding: .7rem .8rem;
+    border: 1px solid #dce7eb;
+    border-radius: .75rem;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+.orion-home-review-card[data-review-source="verified"] { background: #ecf8f6; border-color: #cce7e3; }
+.orion-home-review-profile { display:flex; align-items:center; gap:.55rem; margin-bottom:.45rem; }
+.orion-home-review-author { min-width:0; }
+.orion-home-review-photo {
+    flex:0 0 52px; width:52px; height:52px; border-radius:50%; object-fit:cover;
+    background:#e5f1f4; display:grid; place-items:center; font-weight:750; color:#153c55;
+}
+.orion-home-review-label { display: block; margin-bottom: .25rem; font-size: .76rem; font-weight: 700; color: #076862; }
+.orion-home-review-rating { display:inline-block; font-size:.8rem; font-weight:650; color:#765013; }
+.orion-home-review-card h3 { margin: 0; font-size: 1rem; line-height: 1.25; color: #153c55; }
+.orion-home-review-card p { margin: .3rem 0 0; font-size: .86rem; line-height: 1.4; color: #385765; }
+@media (max-width: 680px) {
+    .orion-home-review-profile { flex-direction:column; align-items:flex-start; gap:.35rem; }
+    .orion-home-review-card { padding:.55rem .6rem; }
+    .orion-home-review-controls button { min-width:44px; min-height:44px; }
+}
+
+.detail-side .price.orion-trip-price {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15rem .5rem;
+    color: #211c23;
+    line-height: 1.06;
+}
+
+.detail-side .orion-trip-price strong {
+    font-size: 2rem;
+    font-size: clamp(1.6rem, 12.4cqi, 3rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+}
+
+.detail-side .orion-trip-price small {
+    margin: 0;
+    color: #555e68;
+    font-size: .9rem;
+    font-size: clamp(.8rem, 4.65cqi, 1.1rem);
+    font-weight: 600;
+}
+
+.detail-side .orion-trip-date {
+    position: relative;
+    margin: 0;
+    color: #211c23;
+}
+
+.orion-trip-date > svg {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: .85rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.orion-trip-date::after {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 1rem;
+    width: .48rem;
+    height: .48rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    content: '';
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+.orion-trip-date select {
+    appearance: none;
+    width: 100%;
+    min-height: 3.35rem;
+    padding: .65rem 2.35rem;
+    padding-inline-start: 2.9rem;
+    border: 1px solid #d7e2e7;
+    border-radius: .9rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(1rem, 2.4vw, 1.22rem);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.orion-trip-date select:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+}
+
+.r-form-page .reservation-contact-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: inherit;
+}
+
+.orion-deposit-breakdown {
+    margin: .65rem 0 0;
+}
+
+.orion-deposit-breakdown > div {
+    display: flex;
+    justify-content: space-between;
+    gap: .4rem .8rem;
+    padding: .2rem 0;
+}
+
+.orion-deposit-breakdown dd {
+    margin: 0;
+    text-align: end;
+    font-weight: 700;
+}
+
+#modal:has(.orion-booking-success) {
+    width: min(32rem, calc(100% - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+    border: 1px solid #c8e0e2;
+    border-radius: 1.45rem;
+    background: #fff;
+    overscroll-behavior: contain;
+}
+
+.orion-booking-success {
+    --confirm-accent: #04696c;
+    --confirm-line: #d2e5e6;
+    --confirm-padding: clamp(1rem, 4vw, 1.65rem);
+    color: var(--ink);
+}
+
+[dir="rtl"] .orion-booking-success { font-family: Tahoma, Arial, sans-serif; }
+
+.orion-confirm-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem .75rem;
+    padding: var(--confirm-padding);
+    border-block-end: 1px solid var(--confirm-line);
+    background: #eef8f7;
+}
+
+.orion-confirm-close,
+.orion-confirm-copy {
+    min-block-size: 2.75rem;
+    border: 1px solid #bad8d8;
+    border-radius: .7rem;
+    background: #fff;
+    color: var(--confirm-accent);
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.orion-confirm-close {
+    position: absolute;
+    inset-block-start: .8rem;
+    inset-inline-end: .8rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.55rem;
+    line-height: 1;
+}
+
+.orion-confirm-logo {
+    grid-column: 1 / -1;
+    justify-self: start;
+    inline-size: clamp(7rem, 30vw, 8.5rem);
+    block-size: auto;
+    margin-block-end: .15rem;
+}
+
+.orion-confirm-mark {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: .8rem;
+    background: #d6eeea;
+    color: var(--confirm-accent);
+}
+
+.orion-confirm-mark .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    stroke-width: 1.85;
+}
+
+.orion-confirm-header h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.35rem, 4.6vw, 1.85rem);
+    line-height: 1.3;
+}
+
+.orion-confirm-header p {
+    grid-column: 1 / -1;
+    margin: .1rem 0 0;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.55;
+}
+
+.orion-confirm-body {
+    display: grid;
+    gap: .85rem;
+    padding: var(--confirm-padding);
+}
+
+.orion-confirm-reference {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .35rem .75rem;
+    padding: .7rem .8rem;
+    border: 1px solid var(--confirm-line);
+    border-radius: .85rem;
+    background: #f5fafb;
+}
+
+.orion-confirm-reference p {
+    margin: 0 0 .2rem;
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 650;
+}
+
+.orion-confirm-code {
+    color: var(--ink);
+    font: 700 clamp(.8rem, 3.5vw, 1rem)/1.3 ui-monospace, Consolas, monospace;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.orion-confirm-copy { padding-inline: .75rem; }
+
+.orion-confirm-reference .orion-confirm-feedback {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--confirm-accent);
+}
+
+.orion-confirm-feedback:empty { position: absolute; }
+
+.orion-confirm-amounts {
+    margin: 0;
+    border: 1px solid var(--confirm-line);
+    border-radius: .85rem;
+    padding-inline: .8rem;
+}
+
+.orion-confirm-amounts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: .45rem;
+    padding-block: .6rem;
+    font-size: .93rem;
+}
+
+.orion-confirm-amounts > div + div { border-block-start: 1px solid #e0eded; }
+.orion-confirm-amounts > div:first-child { font-weight: 750; }
+.orion-confirm-amounts > div:last-child { color: var(--confirm-accent); }
+
+.orion-confirm-amounts dd {
+    margin: 0;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.orion-confirm-actions,
+.orion-confirm-links {
+    display: grid;
+    gap: .4rem;
+}
+
+.orion-confirm-done.btn {
+    justify-content: center;
+    min-height: 2.75rem;
+    border-color: var(--confirm-accent);
+    background: var(--confirm-accent);
+    color: #fff;
+}
+
+.orion-confirm-link {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    color: var(--confirm-accent);
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.orion-confirm-copy:hover,
+.orion-confirm-close:hover { background: #e2f3f1; }
+
+.orion-booking-success :is(button, a):focus-visible {
+    outline: 2px solid var(--confirm-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+    .orion-confirm-reference { grid-template-columns: minmax(0, 1fr); }
+    .orion-confirm-copy { justify-self: start; }
+}
+
+.orion-public-copy { white-space: pre-line; overflow-wrap: anywhere; }
+.account-panel details.account-note > summary { cursor: pointer; }
+.account-panel .client-required-mark { margin-inline-start: .25em; color: #b91c1c; font-weight: 700; }
+
+#programme, #results { scroll-margin-block-start: 7rem; }
+
+@media (max-width: 560px) {
+    .r-form-page .form-layout:has([data-form="question"]) { grid-template-columns: minmax(0, 1fr); }
+    [data-form="question"] { grid-template-columns: minmax(0, 1fr); }
+    [data-form="question"] :is(input, select, textarea, button) { min-width: 0; max-width: 100%; }
+    [data-form="question"] button { white-space: normal; }
+}
+.orion-service-form fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.orion-service-form fieldset + fieldset { padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+.orion-service-form legend { padding-inline-end: 8px; font-size: 16px; font-weight: 800; }
+.orion-service-form fieldset > * + * { margin-block-start: 12px; }
+.orion-service-form fieldset > small { display: block; }
+.orion-service-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.orion-service-form .r-city label { display: flex; align-items: center; margin-block-end: 0; min-block-size: 44px; cursor: pointer; }
+.orion-service-form small a { text-decoration: underline; }
+.readable .travel-photo-credits { margin-block-start: 16px; }
+.readable .travel-photo-credits ul { padding-inline-start: 1.4em; }
+.readable .travel-photo-credits a { text-decoration: underline; }
+.orion-service-errors { padding-inline-start: 34px; background: #fff0ed; border-color: #f1c4bb; color: #842e29; }
+.orion-service-followup p { margin-block: 8px 14px; }
+[dir="rtl"] .r-hero:has(+ .orion-service-form)::before { background: linear-gradient(270deg, #002635d9, #00263565 48%, #00263500 80%); }
+
+@media (max-width: 600px) {
+    .orion-service-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .r-hero:has(+ .orion-service-form)::before { background: #0026359c; }
+    [dir="rtl"] .r-hero:has(+ .orion-service-form)::before { background: #0026359c; }
+}
+.oh-footer a.orion-footer-home, #footer a.orion-footer-home {
+    display: inline-flex;
+    max-inline-size: 100%;
+    margin: 0;
+}
+.orion-footer-home:focus-visible { outline: 2px solid #00a9a4; outline-offset: 3px; }
+
+.orion-contact-feedback[hidden] { display: none; }
+.orion-contact-feedback.is-error { color: #932e32; background: #fff0ee; border-color: #e9bdba; }
+.r-question .r-quick p { margin-block: .4rem; }
+.r-question .r-quick-options { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.r-question .r-quick-options button { min-inline-size: 0; min-block-size: 44px; overflow-wrap: anywhere; }
+.r-faq .orion-faq-categories summary { cursor: pointer; font-weight: 800; }
+.orion-faq-category-buttons { margin-block-start: .65rem; }
+.r-faq details > summary:focus-visible, .r-question details > summary:focus-visible {
+    outline: 2px solid #08747a; outline-offset: 3px;
+}
+.r-faq details:not(.orion-faq-categories) summary, .r-question details summary {
+    min-block-size: 44px; overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+    .r-question .form-layout > div, .r-faq > div { min-inline-size: 0; }
+    .r-faq .orion-faq-categories, .r-faq .results-head { margin-block-end: .25rem; }
+    .r-faq .results-head { flex-wrap: wrap; row-gap: .4rem; }
+}
+
+/* Let long pickup addresses wrap while keeping the native select and its arrow. */
+.orion-pickup-text { display: none; }
+@media (max-width: 760px) and (forced-colors: none) {
+  @supports (-webkit-text-fill-color: transparent) {
+    #main .orion-pickup-field:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr); }
+    #main .orion-pickup-field > select,
+    #main .orion-pickup-field > .orion-pickup-text { grid-area: 2 / 1; }
+    #main .orion-pickup-field > select {
+        height: auto;
+        min-height: 44px;
+        width: 100%;
+        margin: 0;
+        -webkit-text-fill-color: transparent;
+    }
+    #main .orion-pickup-field > select option { -webkit-text-fill-color: currentColor; }
+    #main .orion-pickup-field > .orion-pickup-text {
+        display: block;
+        position: relative;
+        align-self: center;
+        padding-block: 10px;
+        padding-inline: 13px 32px;
+        font-size: 16px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+        pointer-events: none;
+    }
+  }
+}
+
+/* Keep all mobile controls reachable even with a short landscape viewport. */
+@media (max-width: 900px) {
+    #header #navLinks.open {
+        max-height: calc(100vh - 72px);
+        max-height: calc(100dvh - 72px - env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-padding-block: 8px;
+    }
+    #header .nav-right :is(#lang, .orion-login) { min-height: 36px; }
+}
+@media (max-width: 760px) {
+    html { scroll-padding-block: 74px 84px; }
+    #helpBtn.orion-over-search,
+    body:has(#main form :is(input, select, textarea):focus) #helpBtn { visibility: hidden; }
+    #main .account-panel input:not([type="checkbox"]),
+    #main .account-stage input:not([type="checkbox"]),
+    #main .search-field input:not([type="date"]),
+    #main textarea { font-size: 16px; }
+    #main :is(.oh-search, .r-search) .search-field { min-height: 44px; }
+    #main :is(.oh-search, .r-search) .search-field :is(select, input) { min-height: 26px; }
+    #main .oh-search > .btn { min-height: 42px; }
+}
+@media (max-width: 360px) {
+    #header .wrap.nav { width: 100%; padding-inline: 4px; gap: 2px; }
+    #header .nav .hamb { padding-inline: 4px; }
+    #header .nav-right .orion-login { padding-inline: 5px; }
+    #main .oh-search { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+    #main .oh-search > * { grid-column: 1 / -1; }
+    #main .oh-search .search-field { border-inline: 0; }
+    #main .r-search .search-field { flex-basis: 100%; }
+    #main :is(.oh-search, .r-search) .search-field :is(select, input) { font-size: 14px; }
+    #main .booking-phone-controls { grid-template-columns: minmax(0, 1fr); }
+}

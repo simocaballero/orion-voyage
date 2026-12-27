@@ -1,0 +1,24 @@
+.booking-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    grid-column: 1 / -1;
+}
+
+.booking-contact-grid > div,
+.booking-phone-controls > * { min-inline-size: 0; }
+
+.booking-contact-grid :is(input, select) {
+    width: 100%;
+    max-inline-size: 100%;
+}
+
+.booking-phone-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: .5rem;
+}
+
+@media (max-width: 620px) {
+    .booking-contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
