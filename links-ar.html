@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="connect-src 'none';form-action 'none';object-src 'none';base-uri 'none'"><script src="./language.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🌍 أوريون فوياج – الروابط الرسمية ✨</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: white;
+  }
+
+  .overlay {
+    background: rgba(0, 0, 0, 0.55);
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+  }
+
+  /* 🌐 زر القائمة */
+  .translate-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: white;
+    color: #333;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+  }
+
+  /* منيو اللغات */
+  .lang-menu {
+    display: none;
+    position: absolute;
+    top: 90px;
+    right: 10px;
+    background: white;
+    padding: 10px;
+    width: 120px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  }
+
+  .lang-menu button {
+    width: 45px;
+    height: 35px;
+    margin: 3px;
+    border: none;
+    background: #eee;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .lang-menu button:hover {
+    background: #ddd;
+  }
+
+  .btn {
+    display: block;
+    width: 80%;
+    max-width: 350px;
+    margin: 12px auto;
+    padding: 14px;
+    background: #1A73E8;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 40px;
+    transition: 0.2s;
+  }
+
+  .btn:hover {
+    background: #1664c4;
+  }
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+  <!-- زر الترجمة -->
+  <button class="translate-btn" type="button" onclick="toggleMenu()">🌐<br><span id="languageLabel">اللغة</span></button>
+
+  <!-- منيو اللغات -->
+  <div class="lang-menu" id="langMenu">
+    <button onclick="setLang('ar')">AR</button>
+    <button onclick="setLang('fr')">FR</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('es')">ES</button>
+    <button onclick="setLang('de')">DE</button>
+    <button onclick="setLang('ru')">RU</button>
+    <button onclick="setLang('cn')">CN</button>
+    <button onclick="setLang('jp')">JP</button>
+  </div>
+
+  <h1 id="title">🌍 أوريون فوياج – الروابط الرسمية ✨</h1>
+  <p id="desc">احجز رحلتك بسهولة، وتعرّف على صفحاتنا الرسمية من مكان واحد.</p>
+
+    <a class="btn" id="btn1" href="https://www.instagram.com/orion_voyage">إنستغرام – أوريون فوياج</a>
+      <a class="btn" id="btn2" href="https://www.facebook.com/61558718318574">صفحة فيسبوك</a>
+      <a class="btn" id="btn3" href="https://www.tiktok.com/@orion.voyage">تيك توك – أوريون فوياج</a>
+    <a class="btn" id="btn4" href="./contact.html?lang=ar">واتساب – احجز الآن</a>
+    <a class="btn" id="btn5" href="https://t.me/OrionVoyage">قناة تيليغرام</a>
+    <a class="btn" id="btn6" href="./contact.html?lang=ar">اتصل بنا</a>
+  
+  <div class="footer" id="footer">
+    🟦 أوريون فوياج – رحلات منظّمة في المغرب<br />
+📍 اكتشف | احجز | سافر  </div>
+</div>
+
+<script>
+function toggleMenu() {
+  let menu = document.getElementById("langMenu");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+const translations = {
+  ...{"ar":{"language":"\u0627\u0644\u0644\u063a\u0629","title":"\ud83c\udf0d \u0623\u0648\u0631\u064a\u0648\u0646 \u0641\u0648\u064a\u0627\u062c \u2013 \u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0631\u0633\u0645\u064a\u0629 \u2728","desc":"\u0627\u062d\u062c\u0632 \u0631\u062d\u0644\u062a\u0643 \u0628\u0633\u0647\u0648\u0644\u0629\u060c \u0648\u062a\u0639\u0631\u0651\u0641 \u0639\u0644\u0649 \u0635\u0641\u062d\u0627\u062a\u0646\u0627 \u0627\u0644\u0631\u0633\u0645\u064a\u0629 \u0645\u0646 \u0645\u0643\u0627\u0646 \u0648\u0627\u062d\u062f.","btn1":"\u0625\u0646\u0633\u062a\u063a\u0631\u0627\u0645 \u2013 \u0623\u0648\u0631\u064a\u0648\u0646 \u0641\u0648\u064a\u0627\u062c","btn2":"\u0635\u0641\u062d\u0629 \u0641\u064a\u0633\u0628\u0648\u0643","btn3":"\u062a\u064a\u0643 \u062a\u0648\u0643 \u2013 \u0623\u0648\u0631\u064a\u0648\u0646 \u0641\u0648\u064a\u0627\u062c","btn4":"\u0648\u0627\u062a\u0633\u0627\u0628 \u2013 \u0627\u062d\u062c\u0632 \u0627\u0644\u0622\u0646","btn5":"\u0642\u0646\u0627\u0629 \u062a\u064a\u0644\u064a\u063a\u0631\u0627\u0645","btn6":"\u0627\u062a\u0635\u0644 \u0628\u0646\u0627","btn7":"\u064a\u0648\u062a\u064a\u0648\u0628 \u2013 \u0623\u0648\u0631\u064a\u0648\u0646 \u0641\u0648\u064a\u0627\u062c","footer":"\ud83d\udfe6 \u0623\u0648\u0631\u064a\u0648\u0646 \u0641\u0648\u064a\u0627\u062c \u2013 \u0631\u062d\u0644\u0627\u062a \u0645\u0646\u0638\u0651\u0645\u0629 \u0641\u064a \u0627\u0644\u0645\u063a\u0631\u0628\n\ud83d\udccd \u0627\u0643\u062a\u0634\u0641 | \u0627\u062d\u062c\u0632 | \u0633\u0627\u0641\u0631"},"fr":{"language":"Langue","title":"\ud83c\udf0d Orion Voyage \u2013 Liens officiels \u2728","desc":"R\u00e9servez facilement votre voyage et acc\u00e9dez \u00e0 toutes nos pages officielles.","btn1":"Instagram \u2013 Orion Voyage","btn2":"Page Facebook","btn3":"TikTok \u2013 Orion Voyage","btn4":"WhatsApp \u2013 R\u00e9server","btn5":"Cha\u00eene Telegram","btn6":"Appelez-nous","btn7":"YouTube \u2013 Orion Voyage","footer":"\ud83d\udfe6 Orion Voyage \u2013 Voyages organis\u00e9s au Maroc\n\ud83d\udccd D\u00e9couvrir | R\u00e9server | Voyager"},"en":{"language":"Language","title":"\ud83c\udf0d Orion Voyage \u2013 Official Links \u2728","desc":"Book your trip easily and access all our official pages in one place.","btn1":"Instagram \u2013 Orion Voyage","btn2":"Facebook Page","btn3":"TikTok \u2013 Orion Voyage","btn4":"WhatsApp \u2013 Book Now","btn5":"Telegram Channel","btn6":"Call Us","btn7":"YouTube \u2013 Orion Voyage","footer":"\ud83d\udfe6 Orion Voyage \u2013 Organised trips in Morocco\n\ud83d\udccd Explore | Book | Travel"}},
+
+  "es": {
+    "title": "🌍 Orion Voyage – Enlaces Oficiales ✨",
+    "desc": "Reserva tu viaje fácilmente y accede a todas nuestras páginas oficiales.",
+    "btn1": "Instagram – Orion Voyage",
+    "btn2": "Página de Facebook",
+    "btn3": "TikTok – Orion Voyage",
+    "btn4": "WhatsApp – Reservar",
+    "btn5": "Canal de Telegram",
+    "btn6": "Llámanos",
+    "footer": "🟦 Orion Voyage – La mejor agencia de viajes organizados en Marruecos\n📍 Descubrir | Reservar | Viajar"
+  },
+
+  "de": {
+    "title": "🌍 Orion Voyage – Offizielle Links ✨",
+    "desc": "Buchen Sie Ihre Reise einfach und greifen Sie auf alle offiziellen Seiten zu.",
+    "btn1": "Instagram – Orion Voyage",
+    "btn2": "Facebook-Seite",
+    "btn3": "TikTok – Orion Voyage",
+    "btn4": "WhatsApp – Jetzt buchen",
+    "btn5": "Telegram-Kanal",
+    "btn6": "Rufen Sie uns an",
+    "footer": "🟦 Orion Voyage – Beste organisierte Reiseagentur in Marokko\n📍 Entdecken | Buchen | Reisen"
+  },
+
+  "ru": {
+    "title": "🌍 Orion Voyage – Официальные ссылки ✨",
+    "desc": "Легко бронируйте путешествия и переходите на все наши официальные страницы.",
+    "btn1": "Instagram – Orion Voyage",
+    "btn2": "Страница Facebook",
+    "btn3": "TikTok – Orion Voyage",
+    "btn4": "WhatsApp – Забронировать",
+    "btn5": "Канал Telegram",
+    "btn6": "Позвоните нам",
+    "footer": "🟦 Orion Voyage – Лучшая туристическая компания Марокко\n📍 Исследовать | Бронировать | Путешествовать"
+  },
+
+  "cn": {
+    "title": "🌍 Orion Voyage – 官方链接 ✨",
+    "desc": "轻松预订您的旅程，并访问我们所有的官方页面。",
+    "btn1": "Instagram – Orion Voyage",
+    "btn2": "Facebook 页面",
+    "btn3": "TikTok – Orion Voyage",
+    "btn4": "WhatsApp – 立即预订",
+    "btn5": "Telegram 频道",
+    "btn6": "联系我们",
+    "footer": "🟦 Orion Voyage – 摩洛哥最佳旅行社\n📍 探索 | 预订 | 旅行"
+  },
+
+  "jp": {
+    "title": "🌍 Orion Voyage – 公式リンク ✨",
+    "desc": "簡単に旅行を予約し、すべての公式ページにアクセスできます。",
+    "btn1": "Instagram – Orion Voyage",
+    "btn2": "Facebook ページ",
+    "btn3": "TikTok – Orion Voyage",
+    "btn4": "WhatsApp – 今すぐ予約",
+    "btn5": "Telegram チャンネル",
+    "btn6": "お電話",
+    "footer": "🟦 Orion Voyage – モロッコ最高の旅行会社\n📍 探索 | 予約 | 旅行"
+  }
+};
+
+function setLang(lang) {
+  const t = translations[lang];
+  document.documentElement.lang = { cn:'zh', jp:'ja' }[lang] || lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.title;
+  document.getElementById("languageLabel").textContent = t.language || '🌐';
+  for (const id of ['title','desc','btn1','btn2','btn3','btn4','btn5','btn6','btn7','footer']) {
+    const item = document.getElementById(id);
+    if (item) item.innerText = t[id] || translations.en[id];
+  }
+  if (['ar','fr','en'].includes(lang)) {
+    const url = new URL(location.href);
+    url.searchParams.set('lang',lang);
+    history.replaceState(null,'',url);
+  }
+  document.getElementById("langMenu").style.display = "none";
+}
+</script>
+
+</body>
+</html>
