@@ -582,3 +582,14 @@
   html[lang=fr] body .oh-upcoming .oh-title h2 {font-size:4.45vw}
   html[lang=fr] body .oh-upcoming .oh-title h2 .oh-sw {width:10px;margin-left:3px}
 }
+
+/* Language control: keep dimensions independent of route typography. */
+#header .nav-right select#lang {
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  font-size: 14px;
+  line-height: normal;
+}
