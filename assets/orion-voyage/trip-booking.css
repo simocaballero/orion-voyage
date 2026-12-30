@@ -490,3 +490,102 @@
     #main :is(.oh-search, .r-search) .search-field :is(select, input) { font-size: 14px; }
     #main .booking-phone-controls { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* The desktop navigation and footer keep their original layout. */
+@media (max-width:760px) {
+  body .oh-upcoming .oh-title {
+    display:flex;flex-direction:column;align-items:flex-start;
+    gap:0;text-align:start;position:relative;margin-bottom:16px;
+  }
+  body .oh-upcoming .oh-title .all.pill {
+    position:static;transform:none;margin:14px 0 0;display:inline-flex;
+    align-items:center;justify-content:center;min-height:40px;
+    font-size:13px;line-height:1.3;padding:8px 16px;
+  }
+  body .oh-upcoming .oh-title h2{margin:0;line-height:1.2}
+  body .oh-upcoming .oh-title h2 .oh-sw{width:clamp(24px,8vw,46px)}
+  body .oh-footer {padding:15px 5% calc(60px + env(safe-area-inset-bottom));}
+  body .oh-footer .oh-footer-grid {display:block}
+  body .oh-footer .oh-footer-grid>div:not(:first-child) {padding:0;border-top:1px solid #cee2e6}
+  body .oh-footer .oh-footer-grid>div:before {display:none}
+  body .oh-footer .oh-foot-brand {display:flex;gap:10px;align-items:center;padding-bottom:12px;flex-wrap:wrap}
+  body .oh-foot-brand a.orion-footer-home {flex:0 0 34%;min-width:0}
+  body .oh-foot-brand .orion-brand-mark {width:100%;margin:0;max-width:140px}
+  body .oh-foot-brand .orion-brand-mark img {width:100%;height:auto;margin:0}
+  body .oh-foot-brand .orion-brand-slogan {font-size:7px;white-space:normal}
+  body .oh-foot-brand p {flex:1 1 55%;font-size:12px;line-height:1.45;margin:0}
+  body .oh-foot-brand .socials:empty {display:none}
+  body .oh-footer .orion-foot-fold {padding:0;border:0;background:none;margin:0}
+  .orion-foot-fold summary {display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;min-height:44px}
+  .orion-foot-fold summary::-webkit-details-marker{display:none}
+  .orion-foot-fold summary::after {content:'';width:8px;height:8px;border:solid #00747d;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px}
+  .orion-foot-fold[open] summary::after {transform:rotate(225deg);margin-block:5px 0}
+  body .oh-footer .orion-foot-fold h3 {margin:0;padding:0;font-size:14px}
+  body .oh-footer .foot-body {padding:0 0 12px}
+  body .oh-footer .foot-body a {display:flex;align-items:center;min-height:40px;font-size:13px;gap:8px}
+  body .oh-footer .oh-footer-grid>div:nth-child(2) .foot-body {display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  body .oh-footer .end {margin-top:0;padding:10px 0 0;gap:4px;line-height:1.55;text-align:center;align-items:center;flex-direction:column}
+  body .oh-footer .end,body .oh-footer .end a {font-size:11px}
+  body .r-banner>.r-wrap {padding-block:16px;min-height:0;gap:8px}
+  body .r-banner .orion-brand-mark {width:124px}
+  body .r-banner .orion-brand-mark img {width:100%}
+  body .r-banner em {font-size:19px}
+
+  body .r-chips,body .catlist {scroll-padding-inline:12px}
+}
+
+@media (max-width:760px){
+  [dir=rtl] .oh-upcoming .oh-title h2 .oh-sw {left:auto;right:100%;margin-left:0;margin-right:6px}
+  body .oh-upcoming .oh-title .oh-eyebrow {letter-spacing:.15em;padding-inline:0}
+  body .oh-copy h1 {text-wrap:balance}
+  body .oh-search .search-field select,body .r-hero ~ * .search-field select {font-size:12px;text-overflow:ellipsis}
+  body .search-field {min-width:0;min-height:44px}
+  body .r-hero:before {background:linear-gradient(105deg,#022638e3,#00293872)}
+  [dir=rtl] .r-hero:before {background:linear-gradient(255deg,#022638e3,#00293872)}
+  body .r-hero h1 {font-size:clamp(25px,7.2vw,32px);line-height:1.16;text-wrap:balance}
+  body .r-hero .r-crumb {line-height:1.5;overflow-wrap:anywhere}
+  body .r-banner>.r-wrap {align-items:center;text-align:center}
+  body:has(.oh-footer) .r-banner {min-height:82px}
+  body:has(.oh-footer) .r-banner a.orion-footer-home {display:none!important}
+  body .r-banner em {max-width:26ch;text-wrap:balance}
+  body #main .timeline .day {grid-template-columns: minmax(84px,auto) minmax(0,1fr)}
+  body #main .timeline .day>div:last-child {grid-column:1/-1}
+  body #main .timeline .day-num {display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;font-size:14px}
+  body #main .timeline .day-num svg {width:16px;height:16px}
+  body .oh-footer .oh-foot-brand .socials:not(:has(*)) {display:none}
+  body .oh-footer .orion-foot-fold summary {padding:0 2px}
+  body .oh-footer .orion-foot-fold[open] summary {color:#006875}
+  body .oh-footer .oh-foot-brand .orion-brand-slogan {font-size:8px;line-height:1.25;text-align:center}
+  body .oh-footer .end span {max-width:100%}
+  body .orion-foot-fold summary:focus-visible {outline:2px solid #00767a;outline-offset:2px}
+  body .r-chips {scrollbar-width:thin;scrollbar-color:#8ccaca transparent}
+  body .r-chips button {min-height:40px}
+  body .oh-card-info h3 {line-height:1.26;overflow-wrap:anywhere}
+  body .oh-card-info .price {font-size:14px}
+  body #helpBtn.help-fab {
+    font-size:0;padding:0;gap:0;width:44px;height:44px;min-width:44px;min-height:44px;
+    border-radius:50%;bottom:calc(10px + env(safe-area-inset-bottom));right:10px;
+  }
+  body #helpBtn.help-fab .icon {width:22px;height:22px}
+  [dir=rtl] body #helpBtn.help-fab {left:10px;right:auto}
+  body:has(input:focus,textarea:focus,select:focus) #helpBtn.help-fab {visibility:hidden}
+  body .oh-footer .end {padding-bottom:5px}
+  body .oh-footer,body #footer .footer {padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+  body .account-panel input:not([type=checkbox]),body .fields input:not([type=radio],[type=checkbox]),body textarea {font-size:16px}
+}
+
+@media (max-width:760px) {
+  body #modal > .r-modal-top {padding:12px 14px;isolation:isolate}
+  body #modal > .r-modal-top .r-modal-agent {inset-inline-start:auto;inset-inline-end:0;width:34%;height:100%;z-index:-1;object-position:55% 50%}
+  body #modal > .r-modal-top .close {inset-inline-start:auto;inset-inline-end:8px;top:8px}
+  body #modal > .r-modal-top h2 {font-size:clamp(18px,5.8vw,26px);max-width:65%;line-height:1.25}
+  body #modal > .r-modal-top p {max-width:65%;margin-block-start:3px}
+  body #modal > .r-modal-top .orion-brand-mark {background:#f5fbfc!important;padding:4px 8px!important;border-radius:9px;width:108px}
+  body #modal > .r-modal-top .orion-brand-slogan {color:#143444}
+  #modal .r-modal-actions .help-row[data-action=wa] .r-help-icon {background:#00845b}
+  #modal .r-help-icon path[stroke="#009b55"]{stroke:white}
+  #modal .r-help-icon path[fill="#009b55"]{fill:white}
+  body #modal .r-modal-foot {box-shadow:inset 0 0 0 200px #00263466;text-align:center;text-wrap:balance}
+  body #modal .r-modal-foot em {font-size:18px}
+  body .oh-footer .end span:last-child {line-height:2}
+}

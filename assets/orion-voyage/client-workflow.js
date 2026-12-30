@@ -321,7 +321,7 @@
                 const enteredAccount = state.route === 'login' && lastBoundRoute !== 'login';
                 lastBoundRoute = state.route;
                 paintAccountEntry();
-                if (live.preview || (!['login','reserve'].includes(state.route) && !document.querySelector('[data-fav]'))) return;
+                if (live.preview) return;
                 paintFavorites();
                 const hideEmailForAccount = account => {
                     const field = document.getElementById('rEmail');

@@ -15,13 +15,14 @@
 
     window.orionPublicContent = function (live) {
         const content = live.content || {};
-        const {copy = {}, images = {}} = content.presentation || {};
+        const {images = {}} = content.presentation || {};
+        const copy = {...content.presentation?.copy};
         for (const key of ['logo','h_hero','h_story','h_atlas','h_desert','h_nord','h_villes','h_cote']) {
             if (images[key]) asset(key, images[key], '');
         }
         if (images.logo) A.loginBrand = A.logo;
         const write = (node, text) => {
-            if (!node || !text) return;
+            if (!node || typeof text!=='string' || !text.trim()) return;
             node.setAttribute('translate','no');
             if (node.textContent !== text) node.textContent = text;
         };
@@ -35,6 +36,28 @@
         const modal = document.getElementById('modal');
         if (modal && copy.slogan) new MutationObserver(()=>applyOrionBrand(modal)).observe(modal,{childList:true,subtree:true});
 
+        const smallScreen = matchMedia('(max-width: 760px)');
+        function fitFooter() {
+            document.querySelectorAll('.oh-footer-grid > div:not(.oh-foot-brand)').forEach(group=>{
+                const panel = group.querySelector(':scope > details.orion-foot-fold');
+                if (!smallScreen.matches) {
+                    if(panel) group.replaceChildren(panel.querySelector('h3'), ...panel.querySelector('.foot-body').childNodes);
+                    return;
+                }
+                const heading = group.querySelector(':scope > h3');
+                if(panel || !heading) return;
+                const fold = document.createElement('details');
+                fold.className='orion-foot-fold';
+                const summary=document.createElement('summary');
+                const body=document.createElement('div');
+                body.className='foot-body';
+                summary.append(heading);
+                body.append(...group.childNodes);
+                fold.append(summary,body);
+                group.append(fold);
+            });
+        }
+        smallScreen.addEventListener('change',fitFooter);
         function applyPresentation() {
             applyOrionBrand(document);
             const set = (selector,key) => write(document.querySelector(selector),copy[key]);
@@ -412,6 +435,7 @@
                 if (navigation) navigation.insertAdjacentHTML('beforeend',
                     `<a href="${esc(live.config.tailoredUrl)}">Voyage sur mesure</a><a href="${esc(live.config.groupsUrl)}">Groupes &amp; entreprises</a>`);
             });
+            fitFooter();
             for (const link of document.querySelectorAll('#main a')) {
                 if (link.textContent.toLocaleLowerCase('fr').includes('sur mesure')) {
                     link.href = live.config.tailoredUrl;

@@ -12,11 +12,47 @@ demoSite.policy.confirmation=demoNotice;
 demoData.textContent=JSON.stringify(demoSite);
 const demoSession={csrf:'demo',account:null,mode:'login',favorites:[],contentFavorites:[],mailEnabled:false,mailUnavailable:demoNotice};
 const demoOrders=[];
+// This is a local demo, not authentication. Never retain form fields or credentials.
+const demoKey='orion:demo:v1:'+new URL('./',location.href).pathname;
+const demoLabel=()=>demoText('Mon espace','حسابي','My account');
+function readSimulation(){
+ try{return JSON.parse(localStorage.getItem(demoKey))}catch{return null}
+}
+function saveSimulation(){
+ try{
+  if(!demoSession.account){localStorage.removeItem(demoKey);return}
+  const orders=demoOrders.map(({trip,amounts})=>({id:trip.id,total:amounts.total}));
+  localStorage.setItem(demoKey,JSON.stringify({orders,favorites:demoSession.favorites,content:demoSession.contentFavorites}));
+ }catch{/* Storage may be disabled. Keep this page usable. */}
+}
+function restoreSimulation(){
+ const saved=readSimulation();
+ if(!saved||!Array.isArray(saved.orders))return;
+ demoSession.account={name:'Demo'};
+ demoSession.accountLabel=demoLabel();
+ const ids=items=>Array.isArray(items)?items.filter(x=>typeof x==='string'):[];
+ demoSession.favorites=ids(saved.favorites);
+ demoSession.contentFavorites=ids(saved.content);
+ for(const row of saved.orders){
+  const trip=demoSite.trips.find(t=>t.id===row?.id);
+  if(trip&&Number.isSafeInteger(row.total)&&row.total>=0)
+   demoOrders.push({trip,reference:'DEMO-'+String(demoOrders.length+1).padStart(3,'0'),amounts:{total:row.total}});
+ }
+}
+restoreSimulation();
+function syncSimulation(){
+ if(Boolean(readSimulation())!==Boolean(demoSession.account))location.reload();
+}
+window.addEventListener('storage',e=>{if(e.key===demoKey||e.key===null)syncSimulation()});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncSimulation()});
+
 function demoHub(){
  const title=demoText('Mes réservations','حجوزاتي','My bookings');
  const trips=demoSite.trips.filter(t=>demoSession.favorites.includes(t.id));
+ const groups={article:demoSite.content.articles,destination:demoSite.destinations,experience:demoSite.experiences};
+ const liked=Object.entries(groups).flatMap(([kind,group])=>group.filter(t=>demoSession.contentFavorites.includes(kind+':'+t.id)).map(t=>({kind,...t})));
  const items=demoOrders.map(b=>'<p>'+b.reference+' · '+esc(b.trip.name)+' · '+(b.amounts.total/100)+' MAD</p>').join('');
- return '<section class="orion-client-hub"><header class="orion-hub-header"><h1>'+title+'</h1><form data-client-hub-form><button name="action" value="logout" class="btn">'+demoText('Se déconnecter','تسجيل الخروج','Sign out')+'</button></form></header><p id="accountFeedback"></p><p>'+demoNotice+'</p><br>'+ (items||'<p>'+demoText('Aucune réservation','لا توجد حجوزات','No bookings')+'</p>')+'<br><h2>'+demoText('Mes favoris','المفضلة','Favorites')+'</h2>'+trips.map(t=>'<p><a href="#trip/'+encodeURIComponent(t.id)+'">'+esc(t.name)+'</a></p>').join('')+'<br><a class="btn" href="#trips">'+demoText('Nos voyages','رحلاتنا','Our trips')+'</a></section>';
+ return '<section class="orion-client-hub"><header class="orion-hub-header"><h1>'+title+'</h1><form data-client-hub-form><button name="action" value="logout" class="btn">'+demoText('Se déconnecter','تسجيل الخروج','Sign out')+'</button></form></header><p id="accountFeedback"></p><p>'+demoNotice+'</p><br>'+ (items||'<p>'+demoText('Aucune réservation','لا توجد حجوزات','No bookings')+'</p>')+'<br><h2>'+demoText('Mes favoris','المفضلة','Favorites')+'</h2>'+[...trips.map(t=>({kind:'trip',...t})),...liked].map(t=>'<p><a href="#'+t.kind+'/'+encodeURIComponent(t.id)+'">'+esc(t.name)+'</a></p>').join('')+'<br><a class="btn" href="#trips">'+demoText('Nos voyages','رحلاتنا','Our trips')+'</a></section>';
 }
 async function demoRequest(input,init={}){
  const url=new URL(input,location.href), b=new URLSearchParams(init.body), act=b.get('action')||url.searchParams.get('action');
@@ -35,7 +71,7 @@ async function demoRequest(input,init={}){
  if(act==='book'&&window.demoAmounts){
    const trip=demoSite.trips.find(t=>t.id===b.get('slug'));
    const order={reference:'DEMO-'+String(demoOrders.length+1).padStart(3,'0'),amounts:{...window.demoAmounts},trip};
-   if(demoSession.account&&trip)demoOrders.push(order);
+   if(demoSession.account&&trip){demoOrders.push(order);saveSimulation()}
    return reply(order);
  }
  if(url.pathname.endsWith('/demo-client')){
@@ -43,11 +79,14 @@ async function demoRequest(input,init={}){
      demoSession.account={name:'Demo'};demoSession.accountLabel=demoText('Mon espace','حسابي','My account');
    }else if(act==='logout'){demoSession.account=null;demoOrders.length=0;demoSession.favorites=[];demoSession.contentFavorites=[];demoSession.accountLabel=demoText('Se connecter','تسجيل الدخول','Sign in');}
    else if(act==='set_favorite'){
-     const list=b.has('slug')?'favorites':'contentFavorites',id=b.get('slug')||b.get('key')||b.get('content');
+     const id=b.get('slug')||b.get('key')||b.get('content');
+     const list=/^(article|destination|experience):/.test(id)?'contentFavorites':'favorites';
      demoSession[list]=demoSession[list].filter(x=>x!==id);if(b.get('favorite')==='1'&&id)demoSession[list].push(id);
    }else if(act==='import_favorites'){
-     demoSession.favorites=JSON.parse(b.get('slugs')||'[]');demoSession.contentFavorites=JSON.parse(b.get('content')||'[]');
+     demoSession.favorites=[...new Set([...demoSession.favorites,...JSON.parse(b.get('slugs')||'[]')])];
+     demoSession.contentFavorites=[...new Set([...demoSession.contentFavorites,...JSON.parse(b.get('content')||'[]')])];
    }else if(act) return reply({error:demoNotice},false);
+   if(act)saveSimulation();
    return reply({...demoSession,hub:demoSession.account?demoHub():null});
  }
  return reply({message:demoNotice});
