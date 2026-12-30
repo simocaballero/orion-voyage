@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orion Voyage</title>
+<a href="./">Orion Voyage</a>
+<script>
+(async () => {
+  if (!('serviceWorker' in navigator)) return;
+  await navigator.serviceWorker.register('./orion-sw.js',{scope:'./',updateViaCache:'none'});
+  await navigator.serviceWorker.ready;
+  if (!navigator.serviceWorker.controller) {
+    await new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
+  }
+  location.replace('./');
+})().catch(console.warn);
+</script>
